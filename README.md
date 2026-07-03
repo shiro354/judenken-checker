@@ -72,6 +72,8 @@ File Structure
 
 judenken-checker/
 ├── README.md
+├── app.js
+├── districts.js
 └── index.html
 
 Notes
