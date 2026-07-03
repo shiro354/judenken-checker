@@ -569,9 +569,27 @@ const districts = [
   { region: "九州・沖縄", pref: "沖縄県", name: "竹富町竹富島", type: "島の農村集落" },
   { region: "北海道・東北", pref: "福島県", name: "喜多方市小田付", type: "在郷町・醸造町" },
   { region: "中国", pref: "島根県", name: "松江市美保関", type: "港町" }
-];
-const STORAGE_KEY = 'judenken_progress_full_129'; 
+].map((district) => ({
+  ...district,
+  id: createDistrictId(district),
+}));
+const STORAGE_KEY = 'judenken_progress_full_by_id_v1';
 let showVisited = false;
+
+function createDistrictId(district) {
+  return [
+    district.region,
+    district.pref,
+    district.name,
+    district.type,
+  ]
+    .join('-')
+    .replace(/[()（）「」・\s]/g, '')
+    .replace(/[^a-zA-Z0-9\u3040-\u30ff\u3400-\u9fff-]/g, '-')
+    .replace(/-+/g, '-')
+    .replace(/^-|-$/g, '')
+    .toLowerCase();
+}
 
 function getSavedData() {
   return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
@@ -583,16 +601,16 @@ function renderList() {
   const savedSet = new Set(savedData);
   container.innerHTML = "";
 
-  const grouped = districts.reduce((acc, district, index) => {
+  const grouped = districts.reduce((acc, district) => {
     if (!acc[district.region]) acc[district.region] = [];
-    acc[district.region].push({ ...district, index });
+    acc[district.region].push(district);
     return acc;
   }, {});
 
   let visibleRegionCount = 0;
 
   Object.entries(grouped).forEach(([region, items]) => {
-    const visibleItems = items.filter(({ index }) => showVisited || !savedSet.has(index));
+    const visibleItems = items.filter(({ id }) => showVisited || !savedSet.has(id));
     if (visibleItems.length === 0) return;
 
     const regionCard = document.createElement('section');
@@ -610,13 +628,13 @@ function renderList() {
     const list = document.createElement('div');
     list.className = 'district-list';
 
-    visibleItems.forEach(({ index, pref, name, type }) => {
+    visibleItems.forEach(({ id, pref, name, type }) => {
       const item = document.createElement('label');
       item.className = 'district-item';
-      if (savedSet.has(index)) item.classList.add('checked');
+      if (savedSet.has(id)) item.classList.add('checked');
       item.innerHTML = `
         <div class="check-area">
-          <input type="checkbox" onchange="toggleCheck(this, ${index})" ${savedSet.has(index) ? 'checked' : ''}>
+          <input type="checkbox" onchange="toggleCheck(this, '${id}')" ${savedSet.has(id) ? 'checked' : ''}>
         </div>
         <div class="district-info">
           <span class="pref-name">${pref}</span>
@@ -643,14 +661,14 @@ function renderList() {
   updateUI();
 }
 
-function toggleCheck(checkbox, index) {
+function toggleCheck(checkbox, id) {
   const savedSet = new Set(getSavedData());
   if (checkbox.checked) {
-    savedSet.add(index);
+    savedSet.add(id);
   } else {
-    savedSet.delete(index);
+    savedSet.delete(id);
   }
-  localStorage.setItem(STORAGE_KEY, JSON.stringify([...savedSet].sort((a, b) => a - b)));
+  localStorage.setItem(STORAGE_KEY, JSON.stringify([...savedSet].sort()));
   renderList();
 }
 
