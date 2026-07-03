@@ -1,4 +1,19 @@
 // 文化庁・自治体公開情報ベースの全データ (2026-07-01時点 130地区)
+function createDistrictId(district) {
+  return [
+    district.region,
+    district.pref,
+    district.name,
+    district.type,
+  ]
+    .join('-')
+    .replace(/[()（）「」・\s]/g, '')
+    .replace(/[^a-zA-Z0-9\u3040-\u30ff\u3400-\u9fff-]/g, '-')
+    .replace(/-+/g, '-')
+    .replace(/^-|-$/g, '')
+    .toLowerCase();
+}
+
 const districts = [
   // 北海道・東北 (9地区)
   { region: "北海道・東北", pref: "北海道", name: "函館市元町末広町", type: "港町" },
