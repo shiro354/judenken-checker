@@ -68,12 +68,22 @@ open index.html
 
 On Windows, you can open the file by double-clicking index.html in File Explorer.
 
+Data Validation
+
+Run the built-in check for the district data:
+
+node scripts/validate-districts.js
+
 File Structure
 
 judenken-checker/
 ├── README.md
+├── scripts/
+│   └── validate-districts.js
 ├── app.js
 ├── districts.js
+├── render.js
+├── storage.js
 └── index.html
 
 Notes
