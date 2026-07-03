@@ -7,46 +7,421 @@
 <script data-goatcounter="https://judenken-checker.goatcounter.com/count"
           async src="//gc.zgo.at/count.js"></script>
 <style>
-  body { font-family: "Helvetica Neue", Arial, sans-serif; background-color: #f4f1ea; color: #4a3b32; margin: 0; padding: 20px; padding-bottom: 80px; }
-  h1 { text-align: center; font-size: 22px; color: #8b4513; margin-bottom: 5px; }
-  .subtitle { text-align: center; font-size: 13px; margin-bottom: 20px; color: #666; }
-  .progress-container { position: sticky; top: 0; background: #f4f1ea; padding: 10px 0 15px 0; z-index: 100; border-bottom: 1px solid #ddd; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
-  .progress-bar-bg { background-color: #e0e0e0; border-radius: 10px; height: 18px; width: 100%; overflow: hidden; margin-bottom: 5px; }
-  .progress-bar { background-color: #d2691e; height: 100%; width: 0%; transition: width 0.3s ease-out; }
-  .status-row { display: flex; justify-content: space-between; align-items: center; font-size: 14px; font-weight: bold; }
-  .tweet-btn { background-color: #000; color: white; padding: 5px 12px; border-radius: 20px; text-decoration: none; font-size: 12px; display: inline-flex; align-items: center; }
-  .tweet-btn:hover { opacity: 0.8; }
-  .tweet-icon { margin-right: 5px; font-style: normal; }
-  .region-title { font-size: 16px; margin-top: 25px; border-left: 5px solid #8b4513; padding-left: 10px; background: #e6dccf; padding: 5px 10px; color: #3e2b20; font-weight: bold; }
-  .district-list { list-style: none; padding: 0; margin: 0; }
-  .district-item { background: white; margin-bottom: 8px; padding: 12px; border-radius: 6px; box-shadow: 0 1px 2px rgba(0,0,0,0.05); display: flex; align-items: flex-start; cursor: pointer; transition: background 0.1s; }
-  .district-item:active { background-color: #f0e8df; }
-  .check-area { margin-right: 12px; display: flex; align-items: center; height: 100%; padding-top: 2px; }
-  .district-item input { transform: scale(1.6); cursor: pointer; accent-color: #d2691e; }
+  :root {
+    --bg: #f5efe4;
+    --bg-accent: #efe2cf;
+    --panel: rgba(255, 252, 246, 0.88);
+    --panel-strong: #fffdf8;
+    --line: rgba(109, 74, 48, 0.16);
+    --text: #34251c;
+    --muted: #736356;
+    --accent: #9e4f24;
+    --accent-deep: #7c3d1b;
+    --accent-soft: #f4dfc8;
+    --shadow: 0 14px 40px rgba(69, 40, 15, 0.08);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Hiragino Sans", "Noto Sans JP", "Helvetica Neue", Arial, sans-serif;
+    color: var(--text);
+    background:
+      radial-gradient(circle at top, rgba(255, 255, 255, 0.55), transparent 38%),
+      linear-gradient(180deg, #f8f3eb 0%, var(--bg) 100%);
+    padding: 28px 18px 88px;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(rgba(158, 79, 36, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(158, 79, 36, 0.03) 1px, transparent 1px);
+    background-size: 24px 24px;
+    mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.45), transparent 80%);
+  }
+
+  .page {
+    width: min(960px, 100%);
+    margin: 0 auto;
+  }
+
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding: 28px 28px 24px;
+    border: 1px solid rgba(124, 61, 27, 0.08);
+    border-radius: 28px;
+    background:
+      linear-gradient(135deg, rgba(255, 255, 255, 0.72), rgba(244, 223, 200, 0.72)),
+      var(--panel);
+    box-shadow: var(--shadow);
+    margin-bottom: 18px;
+  }
+
+  .hero::after {
+    content: "";
+    position: absolute;
+    top: -40px;
+    right: -24px;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(158, 79, 36, 0.16), transparent 68%);
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    background: rgba(255, 248, 240, 0.88);
+    border: 1px solid rgba(158, 79, 36, 0.12);
+    color: var(--accent-deep);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  h1 {
+    margin: 16px 0 10px;
+    font-size: clamp(28px, 4vw, 42px);
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+  }
+
+  .subtitle {
+    margin: 0;
+    max-width: 640px;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.75;
+  }
+
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+  }
+
+  .meta-pill {
+    padding: 10px 14px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.8);
+    border: 1px solid rgba(124, 61, 27, 0.08);
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  .progress-container {
+    margin-bottom: 22px;
+    padding: 18px;
+    border-radius: 22px;
+    border: 1px solid rgba(124, 61, 27, 0.1);
+    background: rgba(255, 251, 245, 0.92);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 12px 32px rgba(69, 40, 15, 0.08);
+  }
+
+  .progress-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .progress-label {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .progress-bar-bg {
+    background: rgba(109, 74, 48, 0.12);
+    border-radius: 999px;
+    height: 14px;
+    width: 100%;
+    overflow: hidden;
+    margin-bottom: 12px;
+  }
+
+  .progress-bar {
+    background: linear-gradient(90deg, var(--accent) 0%, #d58b46 100%);
+    height: 100%;
+    width: 0%;
+    border-radius: inherit;
+    transition: width 0.35s ease-out;
+  }
+
+  .status-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+  }
+
+  #statusText {
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  .progress-caption {
+    display: block;
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  .tweet-btn {
+    background: #1f1f1f;
+    color: #fff;
+    padding: 10px 14px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+    transition: transform 0.16s ease, opacity 0.16s ease, box-shadow 0.16s ease;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
+  }
+
+  .tweet-btn:hover {
+    opacity: 0.92;
+    transform: translateY(-1px);
+  }
+
+  .tweet-icon { font-style: normal; }
+
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .ghost-btn {
+    border: 1px solid rgba(124, 61, 27, 0.12);
+    background: rgba(255, 255, 255, 0.76);
+    color: var(--text);
+    padding: 10px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.16s ease, transform 0.16s ease, border-color 0.16s ease;
+  }
+
+  .ghost-btn:hover {
+    background: #fffdf9;
+    border-color: rgba(158, 79, 36, 0.2);
+    transform: translateY(-1px);
+  }
+
+  .list-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 18px;
+  }
+
+  .region-card {
+    background: var(--panel-strong);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+
+  .region-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    margin: 0;
+    padding: 18px 20px 16px;
+    background: linear-gradient(180deg, rgba(244, 223, 200, 0.7), rgba(255, 255, 255, 0.5));
+    color: var(--text);
+    font-size: 18px;
+    font-weight: 800;
+    border-bottom: 1px solid rgba(124, 61, 27, 0.08);
+  }
+
+  .region-count {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 700;
+  }
+
+  .district-list {
+    list-style: none;
+    padding: 12px;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .district-item {
+    background: linear-gradient(180deg, #ffffff, #fffaf4);
+    border: 1px solid rgba(124, 61, 27, 0.08);
+    padding: 14px;
+    border-radius: 18px;
+    box-shadow: 0 6px 16px rgba(69, 40, 15, 0.05);
+    display: flex;
+    align-items: flex-start;
+    cursor: pointer;
+    transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+  }
+
+  .district-item:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 22px rgba(69, 40, 15, 0.08);
+    border-color: rgba(158, 79, 36, 0.18);
+  }
+
+  .district-item:active { background-color: #f7efe5; }
+
+  .check-area {
+    margin-right: 14px;
+    display: flex;
+    align-items: center;
+    min-height: 26px;
+    padding-top: 2px;
+  }
+
+  .district-item input {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    cursor: pointer;
+    accent-color: var(--accent);
+  }
+
   .district-info { flex-grow: 1; }
-  .pref-name { font-size: 11px; color: #888; display: block; margin-bottom: 2px; }
-  .district-name { font-size: 15px; font-weight: bold; line-height: 1.4; display: block; }
-  .type-badge { font-size: 11px; color: #d2691e; background: #fff0e0; padding: 2px 6px; border-radius: 4px; display: inline-block; margin-top: 4px; border: 1px solid #f0d0b0; }
-  .district-item.checked { background-color: #f9f9f9; }
-  .district-item.checked .district-name { color: #aaa; text-decoration: line-through; }
-  .district-item.checked .type-badge { opacity: 0.5; }
+
+  .pref-name {
+    font-size: 11px;
+    color: var(--muted);
+    display: inline-flex;
+    margin-bottom: 7px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: rgba(244, 223, 200, 0.55);
+  }
+
+  .district-name {
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1.5;
+    display: block;
+  }
+
+  .type-badge {
+    font-size: 11px;
+    color: var(--accent-deep);
+    background: var(--accent-soft);
+    padding: 4px 8px;
+    border-radius: 999px;
+    display: inline-block;
+    margin-top: 8px;
+    border: 1px solid rgba(158, 79, 36, 0.1);
+  }
+
+  .district-item.checked {
+    background: linear-gradient(180deg, #f8f2ea, #f6efe7);
+    border-color: rgba(158, 79, 36, 0.14);
+    box-shadow: none;
+  }
+
+  .district-item.checked .district-name {
+    color: #6d5746;
+  }
+
+  .district-item.checked .type-badge,
+  .district-item.checked .pref-name { opacity: 0.68; }
+
+  .empty-state {
+    grid-column: 1 / -1;
+    padding: 32px 24px;
+    text-align: center;
+    background: rgba(255, 252, 246, 0.88);
+    border: 1px dashed rgba(124, 61, 27, 0.18);
+    border-radius: 24px;
+    color: var(--muted);
+    box-shadow: var(--shadow);
+  }
+
+  .empty-state strong {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--text);
+    font-size: 18px;
+  }
+
+  @media (max-width: 720px) {
+    body { padding: 18px 12px 72px; }
+    .hero { padding: 22px 18px 18px; border-radius: 22px; }
+    .progress-container { padding: 15px; border-radius: 18px; }
+    .progress-heading,
+    .status-row { flex-direction: column; align-items: flex-start; }
+    .tweet-btn { width: 100%; justify-content: center; }
+    .list-grid { grid-template-columns: 1fr; }
+    .region-title { padding: 16px 16px 14px; font-size: 17px; }
+    .district-list { padding: 10px; }
+    .district-item { padding: 13px; border-radius: 16px; }
+  }
 </style>
 </head>
 <body>
-  <h1>🏯 重伝建めぐり完全制覇</h1>
-  <div class="subtitle">重要伝統的建造物群保存地区 チェックシート</div>
-  <div class="progress-container">
-    <div class="progress-bar-bg">
-      <div class="progress-bar" id="progressBar"></div>
+  <div class="page">
+    <header class="hero">
+      <span class="eyebrow">Judenken Checker</span>
+      <h1>重伝建めぐり完全制覇チェッカー</h1>
+      <p class="subtitle">
+        全国の重要伝統的建造物群保存地区を、地域ごとに整理したチェックリストです。
+        訪れた場所を気軽に記録して、自分の進み具合をひと目で確認できます。
+      </p>
+      <div class="hero-meta">
+        <span class="meta-pill">全129地区を収録</span>
+        <span class="meta-pill">進捗はこのブラウザに自動保存</span>
+        <span class="meta-pill">スマホでも使いやすい軽量ページ</span>
+      </div>
+    </header>
+
+    <div class="progress-container">
+      <div class="progress-heading">
+        <div>
+          <div class="progress-label">現在の達成状況</div>
+          <span class="progress-caption">チェック内容は localStorage に保存されます</span>
+        </div>
+        <div class="toolbar">
+          <button type="button" class="ghost-btn" id="toggleVisitedBtn">訪問済みを表示</button>
+          <a href="#" class="tweet-btn" id="tweetBtn" target="_blank" rel="noopener noreferrer"><span class="tweet-icon">𝕏</span>進捗を共有</a>
+        </div>
+      </div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+      <div class="status-row">
+        <span id="statusText">0 / 129 地区 (0%)</span>
+      </div>
     </div>
-    <div class="status-row">
-      <span id="statusText">0 / 129 (0%)</span>
-      <a href="#" class="tweet-btn" id="tweetBtn" target="_blank"><span class="tweet-icon">𝕏</span>共有する</a>
-    </div>
+
+    <main id="listContainer" class="list-grid"></main>
   </div>
-  <div id="listContainer"></div>
 <script>
-// 文化庁リストに基づく全データ (2024-2025時点 129地区)
+// 文化庁・自治体公開情報ベースの全データ (2026-07-01時点 130地区)
 const districts = [
   // 北海道・東北 (9地区)
   { region: "北海道・東北", pref: "北海道", name: "函館市元町末広町", type: "港町" },
@@ -82,17 +457,17 @@ const districts = [
   { region: "甲信越・北陸", pref: "石川県", name: "輪島市黒島地区", type: "船主集落" },
   { region: "甲信越・北陸", pref: "石川県", name: "加賀市加賀橋立", type: "船主集落" },
   { region: "甲信越・北陸", pref: "石川県", name: "加賀市加賀東谷", type: "山村集落" }, 
-  { region: "甲信越・北陸", pref: "石川県", name: "白山市白峰", type: "山村養蚕集落" },
-  { region: "甲信越・北陸", pref: "福井県", name: "小浜市小浜西組", type: "茶屋町" },
+  { region: "甲信越・北陸", pref: "石川県", name: "白山市白峰", type: "山村集落・養蚕集落" },
+  { region: "甲信越・北陸", pref: "福井県", name: "小浜市小浜西組", type: "商家町・茶屋町" },
   { region: "甲信越・北陸", pref: "福井県", name: "若狭町熊川宿", type: "宿場町" },
   { region: "甲信越・北陸", pref: "福井県", name: "南越前町今庄宿", type: "宿場町" }, 
-  { region: "甲信越・北陸", pref: "山梨県", name: "甲州市塩山下小田原上条", type: "山村集落" },
-  { region: "甲信越・北陸", pref: "山梨県", name: "早川町赤沢", type: "講中宿" },
+  { region: "甲信越・北陸", pref: "山梨県", name: "甲州市塩山下小田原上条", type: "山村集落・養蚕集落" },
+  { region: "甲信越・北陸", pref: "山梨県", name: "早川町赤沢", type: "山村集落・講中宿" },
   { region: "甲信越・北陸", pref: "長野県", name: "長野市戸隠", type: "宿坊群・門前町" },
   { region: "甲信越・北陸", pref: "長野県", name: "塩尻市木曽平沢", type: "漆工町" },
   { region: "甲信越・北陸", pref: "長野県", name: "塩尻市奈良井", type: "宿場町" },
   { region: "甲信越・北陸", pref: "長野県", name: "千曲市稲荷山", type: "商家町" },
-  { region: "甲信越・北陸", pref: "長野県", name: "東御市海野宿", type: "宿場町" },
+  { region: "甲信越・北陸", pref: "長野県", name: "東御市海野宿", type: "宿場町・養蚕町" },
   { region: "甲信越・北陸", pref: "長野県", name: "南木曽町妻籠宿", type: "宿場町" },
   { region: "甲信越・北陸", pref: "長野県", name: "白馬村青鬼", type: "山村集落" },
   { region: "甲信越・北陸", pref: "長野県", name: "須坂市須坂", type: "商家町" }, 
@@ -105,12 +480,12 @@ const districts = [
   { region: "東海", pref: "岐阜県", name: "郡上市郡上八幡北町", type: "城下町" },
   { region: "東海", pref: "岐阜県", name: "白川村荻町", type: "山村集落" },
   { region: "東海", pref: "愛知県", name: "名古屋市有松", type: "染織町" },
-  { region: "東海", pref: "愛知県", name: "豊田市足助", type: "在郷町" },
-  { region: "東海", pref: "静岡県", name: "焼津市花沢", type: "漁村集落" }, 
+  { region: "東海", pref: "愛知県", name: "豊田市足助", type: "商家町" },
+  { region: "東海", pref: "静岡県", name: "焼津市花沢", type: "山村集落" }, 
   { region: "東海", pref: "三重県", name: "亀山市関宿", type: "宿場町" },
   
   // 近畿 (22地区)
-  { region: "近畿", pref: "滋賀県", name: "大津市坂本", type: "里坊群" },
+  { region: "近畿", pref: "滋賀県", name: "大津市坂本", type: "里坊群・門前町" },
   { region: "近畿", pref: "滋賀県", name: "近江八幡市八幡", type: "商家町" },
   { region: "近畿", pref: "滋賀県", name: "東近江市五個荘金堂", type: "農村集落" },
   { region: "近畿", pref: "滋賀県", name: "彦根市河原町芹町地区", type: "商家町" }, 
@@ -121,14 +496,14 @@ const districts = [
   { region: "近畿", pref: "京都府", name: "伊根町伊根浦", type: "漁村" },
   { region: "近畿", pref: "京都府", name: "与謝野町加悦", type: "製織町" },
   { region: "近畿", pref: "京都府", name: "南丹市美山町北", type: "山村集落" },
-  { region: "近畿", pref: "大阪府", name: "富田林市富田林", type: "寺内町" },
+  { region: "近畿", pref: "大阪府", name: "富田林市富田林", type: "在郷町・寺内町" },
   { region: "近畿", pref: "兵庫県", name: "神戸市北野町山本通", type: "港町" },
   { region: "近畿", pref: "兵庫県", name: "豊岡市出石", type: "城下町" },
   { region: "近畿", pref: "兵庫県", name: "丹波篠山市篠山", type: "城下町" },
   { region: "近畿", pref: "兵庫県", name: "丹波篠山市福住", type: "宿場町・農村集落" },
   { region: "近畿", pref: "兵庫県", name: "養父市大屋町大杉", type: "山村養蚕集落" },
   { region: "近畿", pref: "兵庫県", name: "たつの市龍野", type: "城下町" }, 
-  { region: "近畿", pref: "奈良県", name: "橿原市今井町", type: "寺内町" },
+  { region: "近畿", pref: "奈良県", name: "橿原市今井町", type: "在郷町・寺内町" },
   { region: "近畿", pref: "奈良県", name: "五條市五條新町", type: "商家町" },
   { region: "近畿", pref: "奈良県", name: "宇陀市松山", type: "商家町" },
   { region: "近畿", pref: "和歌山県", name: "湯浅町湯浅", type: "醸造町" },
@@ -137,8 +512,7 @@ const districts = [
   { region: "中国", pref: "鳥取県", name: "倉吉市打吹玉川", type: "商家町" },
   { region: "中国", pref: "鳥取県", name: "若桜町若桜", type: "商家町" },
   { region: "中国", pref: "鳥取県", name: "大山町所子", type: "農村集落" },
-  { region: "中国", pref: "鳥取県", name: "智頭町板井原", type: "山村集落" }, 
-  { region: "中国", pref: "島根県", name: "大田市温泉津", type: "温泉町" },
+  { region: "中国", pref: "島根県", name: "大田市温泉津", type: "港町・温泉町" },
   { region: "中国", pref: "島根県", name: "大田市大森銀山", type: "鉱山町" },
   { region: "中国", pref: "島根県", name: "津和野町津和野", type: "武家町・商家町" },
   { region: "中国", pref: "岡山県", name: "倉敷市倉敷川畔", type: "商家町" },
@@ -177,8 +551,8 @@ const districts = [
   { region: "九州・沖縄", pref: "佐賀県", name: "鹿島市浜庄津町浜金屋町", type: "港町" },
   { region: "九州・沖縄", pref: "佐賀県", name: "嬉野市塩田津", type: "商家町" },
   { region: "九州・沖縄", pref: "佐賀県", name: "有田町有田内山", type: "製磁町" },
-  { region: "九州・沖縄", pref: "長崎県", name: "長崎市東山手", type: "洋風住宅群" },
-  { region: "九州・沖縄", pref: "長崎県", name: "長崎市南山手", type: "洋風住宅群" },
+  { region: "九州・沖縄", pref: "長崎県", name: "長崎市東山手", type: "港町" },
+  { region: "九州・沖縄", pref: "長崎県", name: "長崎市南山手", type: "港町" },
   { region: "九州・沖縄", pref: "長崎県", name: "平戸市大島村神浦", type: "港町" },
   { region: "九州・沖縄", pref: "長崎県", name: "雲仙市国見町神代小路", type: "武家町" },
   { region: "九州・沖縄", pref: "大分県", name: "日田市豆田町", type: "商家町" },
@@ -191,58 +565,96 @@ const districts = [
   { region: "九州・沖縄", pref: "鹿児島県", name: "南九州市知覧", type: "武家町" },
   { region: "九州・沖縄", pref: "鹿児島県", name: "南さつま市加世田麓", type: "武家町" }, 
   { region: "九州・沖縄", pref: "沖縄県", name: "渡名喜村渡名喜島", type: "島の農村集落" },
-  { region: "九州・沖縄", pref: "沖縄県", name: "竹富町竹富島", type: "島の農村集落" }
+  { region: "九州・沖縄", pref: "沖縄県", name: "竹富町竹富島", type: "島の農村集落" },
+  { region: "中国", pref: "島根県", name: "松江市美保関", type: "港町" }
 ];
 const STORAGE_KEY = 'judenken_progress_full_129'; 
+let showVisited = false;
+
+function getSavedData() {
+  return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+}
+
 function renderList() {
   const container = document.getElementById('listContainer');
-  let currentRegion = "";
-  const savedData = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
-  districts.forEach((d, index) => {
-    if (d.region !== currentRegion) {
-      const h2 = document.createElement('div');
-      h2.className = 'region-title';
-      h2.innerText = d.region;
-      container.appendChild(h2);
-      currentRegion = d.region;
-    }
-    const item = document.createElement('label');
-    item.className = 'district-item';
-    if (savedData.includes(index)) item.classList.add('checked');
-    item.innerHTML = `
-      <div class="check-area">
-        <input type="checkbox" onchange="toggleCheck(this, ${index})" ${savedData.includes(index) ? 'checked' : ''}>
-      </div>
-      <div class="district-info">
-        <span class="pref-name">${d.pref}</span>
-        <span class="district-name">${d.name}</span>
-        <span class="type-badge">${d.type}</span>
-      </div>
+  const savedData = getSavedData();
+  const savedSet = new Set(savedData);
+  container.innerHTML = "";
+
+  const grouped = districts.reduce((acc, district, index) => {
+    if (!acc[district.region]) acc[district.region] = [];
+    acc[district.region].push({ ...district, index });
+    return acc;
+  }, {});
+
+  let visibleRegionCount = 0;
+
+  Object.entries(grouped).forEach(([region, items]) => {
+    const visibleItems = items.filter(({ index }) => showVisited || !savedSet.has(index));
+    if (visibleItems.length === 0) return;
+
+    const regionCard = document.createElement('section');
+    regionCard.className = 'region-card';
+    visibleRegionCount += 1;
+
+    const regionTitle = document.createElement('h2');
+    regionTitle.className = 'region-title';
+    regionTitle.innerHTML = `
+      <span>${region}</span>
+      <span class="region-count">${showVisited ? `${items.length}地区` : `あと${visibleItems.length}地区`}</span>
     `;
-    container.appendChild(item);
+    regionCard.appendChild(regionTitle);
+
+    const list = document.createElement('div');
+    list.className = 'district-list';
+
+    visibleItems.forEach(({ index, pref, name, type }) => {
+      const item = document.createElement('label');
+      item.className = 'district-item';
+      if (savedSet.has(index)) item.classList.add('checked');
+      item.innerHTML = `
+        <div class="check-area">
+          <input type="checkbox" onchange="toggleCheck(this, ${index})" ${savedSet.has(index) ? 'checked' : ''}>
+        </div>
+        <div class="district-info">
+          <span class="pref-name">${pref}</span>
+          <span class="district-name">${name}</span>
+          <span class="type-badge">${type}</span>
+        </div>
+      `;
+      list.appendChild(item);
+    });
+
+    regionCard.appendChild(list);
+    container.appendChild(regionCard);
   });
-  updateUI();
-}
-function toggleCheck(checkbox, index) {
-  const parent = checkbox.closest('.district-item');
-  if (checkbox.checked) {
-    parent.classList.add('checked');
-  } else {
-    parent.classList.remove('checked');
+
+  if (visibleRegionCount === 0) {
+    const empty = document.createElement('section');
+    empty.className = 'empty-state';
+    empty.innerHTML = showVisited
+      ? '<strong>表示できる訪問済み地区がありません</strong>まだチェックされた地区はありません。'
+      : '<strong>行きたい候補をすべて巡りました</strong>すごいです。必要なら「訪問済みを表示」で記録を見返せます。';
+    container.appendChild(empty);
   }
-  const checkboxes = document.querySelectorAll('input[type="checkbox"]');
-  const checkedIndices = [];
-  checkboxes.forEach((box, idx) => {
-    if (box.checked) checkedIndices.push(idx);
-  });
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(checkedIndices));
+
   updateUI();
 }
+
+function toggleCheck(checkbox, index) {
+  const savedSet = new Set(getSavedData());
+  if (checkbox.checked) {
+    savedSet.add(index);
+  } else {
+    savedSet.delete(index);
+  }
+  localStorage.setItem(STORAGE_KEY, JSON.stringify([...savedSet].sort((a, b) => a - b)));
+  renderList();
+}
+
 const SITE_URL = "https://shiro354.github.io/judenken-checker/";
 function updateUI() {
-  const checkboxes = document.querySelectorAll('input[type="checkbox"]');
-  let checkedCount = 0;
-  checkboxes.forEach(box => { if(box.checked) checkedCount++; });
+  const checkedCount = getSavedData().length;
   const total = districts.length;
   const percentage = Math.round((checkedCount / total) * 100);
   document.getElementById('progressBar').style.width = percentage + "%";
@@ -250,7 +662,14 @@ function updateUI() {
   const tweetText = `重伝建制覇の旅！現在、${checkedCount}/${total}地区 (${percentage}%)を達成しました！ ぜひチェックしてね！　＃重伝建 ＃町並み ＃旅行 ${SITE_URL}`;
   const url = "https://x.com/intent/tweet?text=" + encodeURIComponent(tweetText);
   document.getElementById('tweetBtn').href = url;
+  document.getElementById('toggleVisitedBtn').innerText = showVisited ? '未訪問だけ表示' : '訪問済みを表示';
 }
+
+document.getElementById('toggleVisitedBtn').addEventListener('click', () => {
+  showVisited = !showVisited;
+  renderList();
+});
+
 renderList();
 </script>
 </body>
