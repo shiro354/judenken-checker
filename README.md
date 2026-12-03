@@ -68,15 +68,29 @@ open index.html
 
 On Windows, you can open the file by double-clicking index.html in File Explorer.
 
+Data Validation
+
+Run the built-in check for the district data:
+
+node scripts/validate-districts.js
+
 File Structure
 
 judenken-checker/
 ├── README.md
+├── scripts/
+│   └── validate-districts.js
+├── app.js
+├── districts.js
+├── render.js
+├── storage.js
 └── index.html
 
 Notes
 
 Progress is saved in the browser’s localStorage.
+
+Progress saved by the older index-based version is migrated automatically on first load: the legacy indexes are converted to district ids and merged into the current data. The legacy data is left in localStorage as a backup, and the migration runs only once.
 
 Because of this, your progress may not be carried over in the following cases:
 
