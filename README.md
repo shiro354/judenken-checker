@@ -37,7 +37,7 @@ The district data is based on the official list of Important Preservation Distri
 
 * Source: Agency for Cultural Affairs, “Important Preservation Districts for Groups of Traditional Buildings”
 * Coverage: Judenken districts across Japan
-* Number of districts: 130
+* Number of districts: 131
 
 Please note that the data may not always reflect the latest official information. New designations, name changes, or other updates may occur, so please refer to the official source when accuracy is required.
 
@@ -60,7 +60,7 @@ Clone this repository:
 git clone https://github.com/shiro354/judenken-checker.git
 cd judenken-checker
 
-Open judenken.html in your browser.
+Open index.html in your browser.
 
 On macOS, you can run:
 

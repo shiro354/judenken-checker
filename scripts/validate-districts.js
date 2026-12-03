@@ -27,7 +27,7 @@ if (!Array.isArray(districts)) {
   fail('districts is not an array');
 }
 
-const expectedTotal = 130;
+const expectedTotal = 131;
 if (districts.length !== expectedTotal) {
   fail(`expected ${expectedTotal} districts, got ${districts.length}`);
 }

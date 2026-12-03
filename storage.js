@@ -1,5 +1,16 @@
 function getSavedData() {
-  return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+  try {
+    const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    if (!Array.isArray(parsed)) return [];
+    // Ignore anything that is not the id of an existing district, so a
+    // damaged or outdated saved value can never break the page or
+    // inflate the progress count.
+    const validIds = new Set(districts.map((district) => district.id));
+    return parsed.filter((id) => typeof id === 'string' && validIds.has(id));
+  } catch (error) {
+    console.warn('Saved progress could not be read; starting empty:', error);
+    return [];
+  }
 }
 
 function saveSavedData(savedData) {
@@ -24,6 +35,7 @@ function toggleSavedDistrict(id, checked) {
 //
 // Index mapping: the legacy list had 129 districts. In the current
 // 130-district list, Kitakata Odatsu was inserted at index 128, shifting
+// (later districts are appended at the end, so these indexes stay valid)
 // only the last district (Matsue Mihonoseki, legacy index 128) to 129.
 // If a legacy value of 129 is present, the data was saved by the short-lived
 // 130-district index-based version, so indexes are used as-is.

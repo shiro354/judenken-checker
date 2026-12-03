@@ -1,4 +1,4 @@
-// 文化庁・自治体公開情報ベースの全データ (2026-07-01時点 130地区)
+// 文化庁・自治体公開情報ベースの全データ (2026-12-04時点 131地区)
 function createDistrictId(district) {
   return [
     district.region,
@@ -15,7 +15,7 @@ function createDistrictId(district) {
 }
 
 const districts = [
-  // 北海道・東北 (9地区)
+  // 北海道・東北 (10地区)
   { region: "北海道・東北", pref: "北海道", name: "函館市元町末広町", type: "港町" },
   { region: "北海道・東北", pref: "青森県", name: "弘前市仲町", type: "武家町" },
   { region: "北海道・東北", pref: "青森県", name: "黒石市中町", type: "商家町" },
@@ -34,7 +34,7 @@ const districts = [
   { region: "関東", pref: "埼玉県", name: "川越市川越", type: "商家町" },
   { region: "関東", pref: "千葉県", name: "香取市佐原", type: "商家町" },
   
-  // 甲信越・北陸 (27地区)
+  // 甲信越・北陸 (28地区)
   { region: "甲信越・北陸", pref: "新潟県", name: "佐渡市宿根木", type: "港町" },
   { region: "甲信越・北陸", pref: "新潟県", name: "佐渡市小木町", type: "港町" }, 
   { region: "甲信越・北陸", pref: "富山県", name: "高岡市山町筋", type: "商家町" },
@@ -76,7 +76,7 @@ const districts = [
   { region: "東海", pref: "静岡県", name: "焼津市花沢", type: "山村集落" }, 
   { region: "東海", pref: "三重県", name: "亀山市関宿", type: "宿場町" },
   
-  // 近畿 (22地区)
+  // 近畿 (23地区)
   { region: "近畿", pref: "滋賀県", name: "大津市坂本", type: "里坊群・門前町" },
   { region: "近畿", pref: "滋賀県", name: "近江八幡市八幡", type: "商家町" },
   { region: "近畿", pref: "滋賀県", name: "東近江市五個荘金堂", type: "農村集落" },
@@ -100,7 +100,7 @@ const districts = [
   { region: "近畿", pref: "奈良県", name: "宇陀市松山", type: "商家町" },
   { region: "近畿", pref: "和歌山県", name: "湯浅町湯浅", type: "醸造町" },
   
-  // 中国 (20地区)
+  // 中国 (21地区)
   { region: "中国", pref: "鳥取県", name: "倉吉市打吹玉川", type: "商家町" },
   { region: "中国", pref: "鳥取県", name: "若桜町若桜", type: "商家町" },
   { region: "中国", pref: "鳥取県", name: "大山町所子", type: "農村集落" },
@@ -133,7 +133,7 @@ const districts = [
   { region: "四国", pref: "高知県", name: "室戸市吉良川町", type: "在郷町" },
   { region: "四国", pref: "高知県", name: "安芸市土居廓中", type: "武家町" },
   
-  // 九州・沖縄 (26地区)
+  // 九州・沖縄 (24地区)
   { region: "九州・沖縄", pref: "福岡県", name: "朝倉市秋月", type: "城下町" },
   { region: "九州・沖縄", pref: "福岡県", name: "八女市八女福島", type: "商家町" },
   { region: "九州・沖縄", pref: "福岡県", name: "八女市黒木", type: "在郷町" },
@@ -159,7 +159,11 @@ const districts = [
   { region: "九州・沖縄", pref: "沖縄県", name: "渡名喜村渡名喜島", type: "島の農村集落" },
   { region: "九州・沖縄", pref: "沖縄県", name: "竹富町竹富島", type: "島の農村集落" },
   { region: "北海道・東北", pref: "福島県", name: "喜多方市小田付", type: "在郷町・醸造町" },
-  { region: "中国", pref: "島根県", name: "松江市美保関", type: "港町" }
+  { region: "中国", pref: "島根県", name: "松江市美保関", type: "港町" },
+  // 2026-10-16 文化審議会が選定を答申（官報告示後に正式選定）
+  { region: "近畿", pref: "京都府", name: "舞鶴市吉原", type: "猟師（漁師）町" }
+  // NOTE: 新規地区は末尾に追加すること。既存の並び順は旧保存データの
+  // 移行マッピング（storage.js）が前提にしているため、並べ替えない。
 ].map((district) => ({
   ...district,
   id: createDistrictId(district),
