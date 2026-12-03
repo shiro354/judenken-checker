@@ -58,7 +58,7 @@ function renderList(showVisited) {
     const empty = document.createElement('section');
     empty.className = 'empty-state';
     empty.innerHTML = showVisited
-      ? '<strong>表示できる訪問済み地区がありません</strong>まだチェックされた地区はありません。'
+      ? '<strong>まだ訪問済みの地区がありません</strong>地区をチェックすると、ここに表示されます。'
       : '<strong>行きたい候補をすべて巡りました</strong>すごいです！必要なら「訪問済みを表示」で記録を見返せます。';
     container.appendChild(empty);
   }
@@ -72,7 +72,7 @@ function updateUI(showVisited) {
   const percentage = Math.round((checkedCount / total) * 100);
   document.getElementById('progressBar').style.width = percentage + '%';
   document.getElementById('statusText').innerText = `${checkedCount} / ${total} 地区 (${percentage}%)`;
-  const tweetText = `重伝建制覇の旅！現在、${checkedCount}/${total}地区 (${percentage}%)を達成しました！ ぜひチェックしてね！　＃重伝建 ＃町並み ＃旅行 ${SITE_URL}`;
+  const tweetText = `重伝建制覇の旅！現在、${checkedCount}/${total}地区 (${percentage}%)を達成しました！ ぜひチェックしてね！ #重伝建 #町並み #旅行 ${SITE_URL}`;
   const url = 'https://x.com/intent/tweet?text=' + encodeURIComponent(tweetText);
   document.getElementById('tweetBtn').href = url;
   document.getElementById('toggleVisitedBtn').innerText = showVisited ? '未訪問だけ表示' : '訪問済みを表示';

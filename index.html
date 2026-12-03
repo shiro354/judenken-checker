@@ -122,6 +122,9 @@
   }
 
   .progress-container {
+    position: sticky;
+    top: 12px;
+    z-index: 10;
     margin-bottom: 22px;
     padding: 18px;
     border-radius: 22px;
@@ -203,6 +206,19 @@
   }
 
   .tweet-icon { font-style: normal; }
+
+  button:focus-visible,
+  a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .district-item:focus-within {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .district-item input:focus-visible { outline: none; }
 
   .toolbar {
     display: flex;
@@ -372,7 +388,7 @@
   @media (max-width: 720px) {
     body { padding: 18px 12px 72px; }
     .hero { padding: 22px 18px 18px; border-radius: 22px; }
-    .progress-container { padding: 15px; border-radius: 18px; }
+    .progress-container { padding: 15px; border-radius: 18px; top: 8px; }
     .progress-heading,
     .status-row { flex-direction: column; align-items: flex-start; }
     .tweet-btn { width: 100%; justify-content: center; }
@@ -394,7 +410,7 @@
       </p>
       <div class="hero-meta">
         <span class="meta-pill">全131地区を収録</span>
-        <span class="meta-pill">進捗はこのブラウザに自動保存</span>
+        <span class="meta-pill">アカウント登録は不要です</span>
         <span class="meta-pill">スマホでも使いやすい軽量ページ</span>
       </div>
     </header>
@@ -403,7 +419,7 @@
       <div class="progress-heading">
         <div>
           <div class="progress-label">現在の達成状況</div>
-          <span class="progress-caption">チェック内容は localStorage に保存されます</span>
+          <span class="progress-caption">チェック内容はこのブラウザに自動で保存されます</span>
         </div>
         <div class="toolbar">
           <button type="button" class="ghost-btn" id="toggleVisitedBtn">訪問済みを表示</button>
