@@ -90,6 +90,8 @@ Notes
 
 Progress is saved in the browser’s localStorage.
 
+Progress saved by the older index-based version is migrated automatically on first load: the legacy indexes are converted to district ids and merged into the current data. The legacy data is left in localStorage as a backup, and the migration runs only once.
+
 Because of this, your progress may not be carried over in the following cases:
 
 * You use a different device
