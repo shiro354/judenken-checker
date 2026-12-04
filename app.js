@@ -1,6 +1,7 @@
 let showVisited = false;
 
 function toggleCheck(checkbox, id) {
+  if (checkbox.checked) pendingStampId = id;
   toggleSavedDistrict(id, checkbox.checked);
   renderList(showVisited);
 }

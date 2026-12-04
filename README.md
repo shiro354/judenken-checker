@@ -84,7 +84,8 @@ judenken-checker/
 ├── districts.js
 ├── render.js
 ├── storage.js
-└── index.html
+├── index.html
+└── favicon.svg
 
 ## Notes
 

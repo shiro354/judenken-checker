@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>重伝建めぐり完全制覇チェッカー</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <script data-goatcounter="https://judenken-checker.goatcounter.com/count"
           async src="//gc.zgo.at/count.js"></script>
 <style>
@@ -18,6 +19,7 @@
     --accent: #9e4f24;
     --accent-deep: #7c3d1b;
     --accent-soft: #f4dfc8;
+    --seal: #c73e1d;
     --shadow: 0 14px 40px rgba(69, 40, 15, 0.08);
   }
 
@@ -289,6 +291,7 @@
   }
 
   .district-item {
+    position: relative;
     background: linear-gradient(180deg, #ffffff, #fffaf4);
     border: 1px solid rgba(124, 61, 27, 0.08);
     padding: 14px;
@@ -309,19 +312,58 @@
   .district-item:active { background-color: #f7efe5; }
 
   .check-area {
-    margin-right: 14px;
-    display: flex;
-    align-items: center;
-    min-height: 26px;
-    padding-top: 2px;
+    margin: 0;
+    padding: 0;
+    min-height: 0;
   }
 
   .district-item input {
-    width: 18px;
-    height: 18px;
+    position: absolute;
+    width: 1px;
+    height: 1px;
     margin: 0;
-    cursor: pointer;
-    accent-color: var(--accent);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .stamp {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    width: 46px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+    border: 3px solid var(--seal);
+    border-radius: 9px;
+    background: rgba(255, 253, 248, 0.55);
+    color: var(--seal);
+    font-family: "Hiragino Mincho ProN", "Hiragino Mincho Pro", "YuMincho", "Yu Mincho", serif;
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1;
+    opacity: 0;
+    transform: rotate(var(--stamp-rot, -6deg)) scale(1.5);
+    pointer-events: none;
+  }
+
+  .district-item.checked { padding-right: 66px; }
+
+  .district-item.checked .stamp {
+    opacity: 0.94;
+    transform: rotate(var(--stamp-rot, -6deg)) scale(1);
+  }
+
+  .district-item.stamping .stamp { animation: stamp-in 0.25s ease-out; }
+
+  @keyframes stamp-in {
+    0% { opacity: 0; transform: rotate(var(--stamp-rot, -6deg)) scale(1.9); }
+    60% { opacity: 1; transform: rotate(var(--stamp-rot, -6deg)) scale(0.94); }
+    100% { opacity: 0.94; transform: rotate(var(--stamp-rot, -6deg)) scale(1); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .district-item.stamping .stamp { animation: none; }
   }
 
   .district-info { flex-grow: 1; }
@@ -361,11 +403,11 @@
   }
 
   .district-item.checked .district-name {
-    color: #6d5746;
+    color: #4a382a;
   }
 
   .district-item.checked .type-badge,
-  .district-item.checked .pref-name { opacity: 0.68; }
+  .district-item.checked .pref-name { opacity: 0.85; }
 
   .empty-state {
     grid-column: 1 / -1;

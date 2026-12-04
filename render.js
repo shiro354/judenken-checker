@@ -1,5 +1,9 @@
 const SITE_URL = 'https://shiro354.github.io/judenken-checker/';
 
+// Id of the district checked just now; its stamp plays the press
+// animation once after the list re-renders.
+let pendingStampId = null;
+
 function renderList(showVisited) {
   const container = document.getElementById('listContainer');
   const savedData = getSavedData();
@@ -37,6 +41,13 @@ function renderList(showVisited) {
       const item = document.createElement('label');
       item.className = 'district-item';
       if (savedSet.has(id)) item.classList.add('checked');
+      // Slight per-district tilt so the seals look hand-pressed.
+      const tilt = [...id].reduce((sum, ch) => sum + ch.charCodeAt(0), 0) % 13 - 6;
+      item.style.setProperty('--stamp-rot', `${tilt}deg`);
+      if (id === pendingStampId) {
+        item.classList.add('stamping');
+        pendingStampId = null;
+      }
       item.innerHTML = `
         <div class="check-area">
           <input type="checkbox" onchange="toggleCheck(this, '${id}')" ${savedSet.has(id) ? 'checked' : ''}>
@@ -46,6 +57,7 @@ function renderList(showVisited) {
           <span class="district-name">${name}</span>
           <span class="type-badge">${type}</span>
         </div>
+        <span class="stamp" aria-hidden="true">済</span>
       `;
       list.appendChild(item);
     });
