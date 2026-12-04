@@ -34,6 +34,13 @@ function renderList(showVisited) {
     `;
     regionCard.appendChild(regionTitle);
 
+    const visitedInRegion = items.filter(({ id }) => savedSet.has(id)).length;
+    const regionPct = Math.round((visitedInRegion / items.length) * 100);
+    const regionProgress = document.createElement('div');
+    regionProgress.className = 'region-progress';
+    regionProgress.innerHTML = `<div class="region-progress-bar" style="width: ${regionPct}%"></div>`;
+    regionCard.appendChild(regionProgress);
+
     const list = document.createElement('div');
     list.className = 'district-list';
 

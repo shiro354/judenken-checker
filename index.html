@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>重伝建めぐり完全制覇チェッカー</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta name="description" content="全国131地区の重要伝統的建造物群保存地区（重伝建）を地域ごとに整理したチェックリスト。訪れた地区に印を押して、完全制覇を目指せます。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="重伝建めぐり完全制覇チェッカー">
+<meta property="og:description" content="全国131地区の重要伝統的建造物群保存地区（重伝建）を地域ごとに整理したチェックリスト。訪れた地区に印を押して、完全制覇を目指せます。">
+<meta property="og:url" content="https://shiro354.github.io/judenken-checker/">
+<meta name="twitter:card" content="summary">
 <script data-goatcounter="https://judenken-checker.goatcounter.com/count"
           async src="//gc.zgo.at/count.js"></script>
 <style>
@@ -309,6 +315,17 @@
     font-weight: 700;
   }
 
+  .region-progress {
+    height: 6px;
+    background: rgba(109, 74, 48, 0.12);
+  }
+
+  .region-progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent) 0%, #d58b46 100%);
+    transition: width 0.35s ease-out;
+  }
+
   .district-list {
     list-style: none;
     padding: 12px;
@@ -465,7 +482,18 @@
     .tweet-btn { width: 100%; justify-content: center; }
     .list-grid { grid-template-columns: 1fr; }
     .region-title { padding: 16px 16px 14px; font-size: 17px; }
-    .district-list { padding: 10px; }
+    .region-progress {
+    height: 6px;
+    background: rgba(109, 74, 48, 0.12);
+  }
+
+  .region-progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent) 0%, #d58b46 100%);
+    transition: width 0.35s ease-out;
+  }
+
+  .district-list { padding: 10px; }
     .district-item { padding: 13px; border-radius: 16px; }
   }
 </style>
