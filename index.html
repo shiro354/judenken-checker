@@ -20,6 +20,7 @@
     --accent-deep: #7c3d1b;
     --accent-soft: #f4dfc8;
     --seal: #c73e1d;
+    --font-display: "Hiragino Mincho ProN", "Hiragino Mincho Pro", "YuMincho", "Yu Mincho", "Noto Serif JP", serif;
     --shadow: 0 14px 40px rgba(69, 40, 15, 0.08);
   }
 
@@ -54,6 +55,8 @@
   }
 
   .hero {
+    display: flex;
+    gap: 20px;
     position: relative;
     overflow: hidden;
     padding: 28px 28px 24px;
@@ -77,6 +80,27 @@
     background: radial-gradient(circle, rgba(158, 79, 36, 0.16), transparent 68%);
   }
 
+  .hero-main { flex: 1; min-width: 0; }
+
+  .hero-seal {
+    flex: none;
+    align-self: flex-start;
+    margin-top: 4px;
+    width: 92px;
+    height: 92px;
+    display: grid;
+    place-items: center;
+    border: 3.5px solid var(--seal);
+    border-radius: 12px;
+    background: rgba(255, 253, 248, 0.5);
+    color: var(--seal);
+    font-family: var(--font-display);
+    font-size: 46px;
+    font-weight: 700;
+    line-height: 1;
+    transform: rotate(5deg);
+  }
+
   .eyebrow {
     display: inline-flex;
     align-items: center;
@@ -94,9 +118,11 @@
 
   h1 {
     margin: 16px 0 10px;
+    font-family: var(--font-display);
     font-size: clamp(28px, 4vw, 42px);
-    line-height: 1.15;
-    letter-spacing: -0.03em;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: 0.02em;
   }
 
   .subtitle {
@@ -266,6 +292,8 @@
     justify-content: space-between;
     align-items: baseline;
     gap: 12px;
+    font-family: var(--font-display);
+    letter-spacing: 0.03em;
     margin: 0;
     padding: 18px 20px 16px;
     background: linear-gradient(180deg, rgba(244, 223, 200, 0.7), rgba(255, 255, 255, 0.5));
@@ -338,7 +366,7 @@
     border-radius: 9px;
     background: rgba(255, 253, 248, 0.55);
     color: var(--seal);
-    font-family: "Hiragino Mincho ProN", "Hiragino Mincho Pro", "YuMincho", "Yu Mincho", serif;
+    font-family: var(--font-display);
     font-size: 26px;
     font-weight: 700;
     line-height: 1;
@@ -430,6 +458,7 @@
   @media (max-width: 720px) {
     body { padding: 18px 12px 72px; }
     .hero { padding: 22px 18px 18px; border-radius: 22px; }
+    .hero-seal { width: 62px; height: 62px; font-size: 31px; border-radius: 9px; }
     .progress-container { padding: 15px; border-radius: 18px; top: 8px; }
     .progress-heading,
     .status-row { flex-direction: column; align-items: flex-start; }
@@ -444,17 +473,20 @@
 <body>
   <div class="page">
     <header class="hero">
-      <span class="eyebrow">Judenken Checker</span>
-      <h1>重伝建めぐり完全制覇チェッカー</h1>
-      <p class="subtitle">
-        全国の重要伝統的建造物群保存地区を、地域ごとに整理したチェックリストです。
-        訪れた場所を気軽に記録して、自分の進み具合をひと目で確認できます。
-      </p>
-      <div class="hero-meta">
-        <span class="meta-pill">全131地区を収録</span>
-        <span class="meta-pill">アカウント登録は不要です</span>
-        <span class="meta-pill">スマホでも使いやすい軽量ページ</span>
+      <div class="hero-main">
+        <span class="eyebrow">Judenken Checker</span>
+        <h1>重伝建めぐり完全制覇チェッカー</h1>
+        <p class="subtitle">
+          全国の重要伝統的建造物群保存地区を、地域ごとに整理したチェックリストです。
+          訪れた場所を気軽に記録して、自分の進み具合をひと目で確認できます。
+        </p>
+        <div class="hero-meta">
+          <span class="meta-pill">全131地区を収録</span>
+          <span class="meta-pill">アカウント登録は不要です</span>
+          <span class="meta-pill">スマホでも使いやすい軽量ページ</span>
+        </div>
       </div>
+      <div class="hero-seal" aria-hidden="true">重</div>
     </header>
 
     <div class="progress-container">
