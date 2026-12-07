@@ -55,14 +55,29 @@ document.getElementById('toggleVisitedBtn').addEventListener('click', () => {
 renderList(showVisited);
 
 // When the progress panel sticks to the top while scrolling, collapse
-// it to a slim strip (status + bar) on narrow screens.
+// it to a slim strip (status + bar) on narrow screens. The on/off
+// thresholds are offset (hysteresis) so the panel cannot flicker when
+// its own height change shifts the page.
 const progressContainer = document.querySelector('.progress-container');
 const stickySentinel = document.getElementById('stickySentinel');
-if ('IntersectionObserver' in window && progressContainer && stickySentinel) {
-  new IntersectionObserver(
-    ([entry]) => {
-      progressContainer.classList.toggle('compact', !entry.isIntersecting);
-    },
-    { rootMargin: '-9px 0px 0px 0px' }
-  ).observe(stickySentinel);
+if (progressContainer && stickySentinel) {
+  let isCompact = false;
+  let ticking = false;
+  const updateCompact = () => {
+    ticking = false;
+    const stickPoint = stickySentinel.offsetTop;
+    if (!isCompact && window.scrollY > stickPoint + 48) {
+      isCompact = true;
+      progressContainer.classList.add('compact');
+    } else if (isCompact && window.scrollY < stickPoint - 8) {
+      isCompact = false;
+      progressContainer.classList.remove('compact');
+    }
+  };
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(updateCompact);
+    }
+  }, { passive: true });
 }
