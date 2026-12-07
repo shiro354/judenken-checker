@@ -20,6 +20,7 @@ function renderList(showVisited) {
   const container = document.getElementById('listContainer');
   const savedData = isSharedView() ? sharedData : getSavedData();
   const savedSet = new Set(savedData);
+  const records = isSharedView() ? {} : getRecords();
   container.innerHTML = '';
 
   const grouped = districts.reduce((acc, district) => {
@@ -78,6 +79,31 @@ function renderList(showVisited) {
         </div>
         <span class="stamp" aria-hidden="true">済</span>
       `;
+      if (showVisited && !isSharedView() && savedSet.has(id)) {
+        const editor = document.createElement('div');
+        editor.className = 'record-editor';
+        const record = records[id] || {};
+        const dateInput = document.createElement('input');
+        dateInput.type = 'date';
+        dateInput.className = 'record-date';
+        dateInput.value = record.date || '';
+        dateInput.setAttribute('aria-label', '訪問日');
+        dateInput.addEventListener('change', () => setRecord(id, { date: dateInput.value }));
+        const memoInput = document.createElement('input');
+        memoInput.type = 'text';
+        memoInput.className = 'record-memo';
+        memoInput.placeholder = '一言メモ';
+        memoInput.maxLength = 100;
+        memoInput.value = record.memo || '';
+        memoInput.setAttribute('aria-label', '一言メモ');
+        memoInput.addEventListener('change', () => setRecord(id, { memo: memoInput.value }));
+        editor.addEventListener('click', (event) => {
+          event.preventDefault();
+          event.stopPropagation();
+        });
+        editor.append(dateInput, memoInput);
+        item.appendChild(editor);
+      }
       list.appendChild(item);
     });
 
@@ -111,6 +137,10 @@ function updateUI(showVisited) {
   tweetBtn.style.display = isSharedView() ? 'none' : '';
   const copyLinkBtn = document.getElementById('copyLinkBtn');
   if (copyLinkBtn) copyLinkBtn.style.display = isSharedView() ? 'none' : '';
+  ['exportBtn', 'importBtn'].forEach((btnId) => {
+    const btn = document.getElementById(btnId);
+    if (btn) btn.style.display = isSharedView() ? 'none' : '';
+  });
   const caption = document.querySelector('.progress-caption');
   if (caption) caption.style.display = isSharedView() ? 'none' : '';
   document.getElementById('toggleVisitedBtn').innerText = showVisited ? '未訪問だけ表示' : '訪問済みを表示';

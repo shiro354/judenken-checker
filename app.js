@@ -29,6 +29,23 @@ document.getElementById('copyLinkBtn').addEventListener('click', async (event) =
   }
 });
 
+document.getElementById('exportBtn').addEventListener('click', () => exportProgress());
+
+const importFile = document.getElementById('importFile');
+document.getElementById('importBtn').addEventListener('click', () => importFile.click());
+importFile.addEventListener('change', async () => {
+  const file = importFile.files[0];
+  importFile.value = '';
+  if (!file) return;
+  const result = importProgressText(await file.text());
+  if (result.ok) {
+    renderList(showVisited);
+    alert(`読み込みました（訪問済み ${result.visitedCount} 地区）`);
+  } else {
+    alert('読み込めませんでした。書き出ししたファイルを選んでください。');
+  }
+});
+
 document.getElementById('toggleVisitedBtn').addEventListener('click', () => {
   showVisited = !showVisited;
   renderList(showVisited);
