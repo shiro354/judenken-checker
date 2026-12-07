@@ -552,6 +552,11 @@
     .hero-seal { width: 62px; height: 62px; font-size: 31px; border-radius: 9px; }
     .progress-container { padding: 15px; border-radius: 18px; top: 8px; }
     .share-banner { flex-direction: column; align-items: flex-start; }
+    .progress-container { transition: padding 0.2s ease; }
+    .progress-container.compact { padding: 10px 14px; }
+    .progress-container.compact .progress-heading { display: none; }
+    .progress-container.compact .progress-bar-bg { height: 8px; margin-bottom: 8px; }
+    .progress-container.compact #statusText { font-size: 15px; }
     .progress-heading,
     .status-row { flex-direction: column; align-items: flex-start; }
     .tweet-btn { width: 100%; justify-content: center; }
@@ -597,6 +602,7 @@
       <a class="ghost-btn" href="https://shiro354.github.io/judenken-checker/">自分の記録を作る</a>
     </div>
 
+    <div id="stickySentinel" aria-hidden="true"></div>
     <div class="progress-container">
       <div class="progress-heading">
         <div>

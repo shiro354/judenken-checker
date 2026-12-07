@@ -53,3 +53,16 @@ document.getElementById('toggleVisitedBtn').addEventListener('click', () => {
 });
 
 renderList(showVisited);
+
+// When the progress panel sticks to the top while scrolling, collapse
+// it to a slim strip (status + bar) on narrow screens.
+const progressContainer = document.querySelector('.progress-container');
+const stickySentinel = document.getElementById('stickySentinel');
+if ('IntersectionObserver' in window && progressContainer && stickySentinel) {
+  new IntersectionObserver(
+    ([entry]) => {
+      progressContainer.classList.toggle('compact', !entry.isIntersecting);
+    },
+    { rootMargin: '-9px 0px 0px 0px' }
+  ).observe(stickySentinel);
+}
