@@ -14,6 +14,7 @@ if (shareParam) {
     setSharedData(sharedIds);
     showVisited = true;
     document.getElementById('shareBanner').style.display = 'flex';
+    document.getElementById('pageFooter').style.display = 'none';
     document.getElementById('listContainer').classList.add('shared-view');
   }
 }
