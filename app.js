@@ -54,30 +54,31 @@ document.getElementById('toggleVisitedBtn').addEventListener('click', () => {
 
 renderList(showVisited);
 
-// When the progress panel sticks to the top while scrolling, collapse
-// it to a slim strip (status + bar) on narrow screens. The on/off
-// thresholds are offset (hysteresis) so the panel cannot flicker when
-// its own height change shifts the page.
-const progressContainer = document.querySelector('.progress-container');
+// On narrow screens the progress panel itself does not stick (that
+// juddered on slow scrolls). Instead a slim fixed bar slides in once
+// the panel has scrolled away, and slides out near the top. The fixed
+// bar is outside the document flow, so it cannot feed back into the
+// scroll position. Thresholds keep a hysteresis gap.
+const miniBar = document.getElementById('miniBar');
 const stickySentinel = document.getElementById('stickySentinel');
-if (progressContainer && stickySentinel) {
-  let isCompact = false;
+if (miniBar && stickySentinel) {
+  let miniVisible = false;
   let ticking = false;
-  const updateCompact = () => {
+  const updateMiniBar = () => {
     ticking = false;
     const stickPoint = stickySentinel.offsetTop;
-    if (!isCompact && window.scrollY > stickPoint + 48) {
-      isCompact = true;
-      progressContainer.classList.add('compact');
-    } else if (isCompact && window.scrollY < stickPoint - 8) {
-      isCompact = false;
-      progressContainer.classList.remove('compact');
+    if (!miniVisible && window.scrollY > stickPoint + 48) {
+      miniVisible = true;
+      miniBar.classList.add('visible');
+    } else if (miniVisible && window.scrollY < stickPoint - 8) {
+      miniVisible = false;
+      miniBar.classList.remove('visible');
     }
   };
   window.addEventListener('scroll', () => {
     if (!ticking) {
       ticking = true;
-      requestAnimationFrame(updateCompact);
+      requestAnimationFrame(updateMiniBar);
     }
   }, { passive: true });
 }

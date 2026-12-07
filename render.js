@@ -129,6 +129,10 @@ function updateUI(showVisited) {
   const percentage = Math.round((checkedCount / total) * 100);
   document.getElementById('progressBar').style.width = percentage + '%';
   document.getElementById('statusText').innerText = `${checkedCount} / ${total} 地区 (${percentage}%)`;
+  const miniStatus = document.getElementById('miniStatus');
+  if (miniStatus) miniStatus.innerText = `${checkedCount} / ${total} 地区 (${percentage}%)`;
+  const miniFill = document.getElementById('miniFill');
+  if (miniFill) miniFill.style.width = percentage + '%';
   const shareLink = isSharedView() ? SITE_URL : getShareUrl();
   const tweetText = `重伝建制覇の旅！現在、${checkedCount}/${total}地区 (${percentage}%)を達成しました！ ぜひチェックしてね！ #重伝建 #町並み #旅行 ${shareLink}`;
   const url = 'https://x.com/intent/tweet?text=' + encodeURIComponent(tweetText);

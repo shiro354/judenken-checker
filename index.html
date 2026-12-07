@@ -175,6 +175,8 @@
 
   .shared-view .district-item { cursor: default; }
 
+  .mini-bar { display: none; }
+
   .progress-container {
     position: sticky;
     top: 12px;
@@ -550,12 +552,39 @@
     body { padding: 18px 12px 72px; }
     .hero { padding: 22px 18px 18px; border-radius: 22px; }
     .hero-seal { width: 62px; height: 62px; font-size: 31px; border-radius: 9px; }
-    .progress-container { padding: 15px; border-radius: 18px; top: 8px; }
+    .progress-container { padding: 15px; border-radius: 18px; position: static; }
     .share-banner { flex-direction: column; align-items: flex-start; }
-    .progress-container.compact { padding: 10px 14px; backdrop-filter: none; background: rgba(255, 251, 245, 0.98); }
-    .progress-container.compact .progress-heading { display: none; }
-    .progress-container.compact .progress-bar-bg { height: 8px; margin-bottom: 8px; }
-    .progress-container.compact #statusText { font-size: 15px; }
+    .mini-bar {
+      display: flex;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 30;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 16px;
+      background: rgba(255, 251, 245, 0.97);
+      border-bottom: 1px solid rgba(124, 61, 27, 0.12);
+      box-shadow: 0 6px 18px rgba(69, 40, 15, 0.08);
+      transform: translateY(-110%);
+      transition: transform 0.18s ease;
+    }
+    .mini-bar.visible { transform: translateY(0); }
+    .mini-status { font-size: 13.5px; font-weight: 800; white-space: nowrap; }
+    .mini-track {
+      flex: 1;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(109, 74, 48, 0.12);
+      overflow: hidden;
+    }
+    .mini-fill {
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--accent) 0%, #d58b46 100%);
+      width: 0%;
+    }
     .progress-heading,
     .status-row { flex-direction: column; align-items: flex-start; }
     .tweet-btn { width: 100%; justify-content: center; }
@@ -601,6 +630,10 @@
       <a class="ghost-btn" href="https://shiro354.github.io/judenken-checker/">自分の記録を作る</a>
     </div>
 
+    <div class="mini-bar" id="miniBar" aria-hidden="true">
+      <span class="mini-status" id="miniStatus">0 / 131 地区 (0%)</span>
+      <div class="mini-track"><div class="mini-fill" id="miniFill"></div></div>
+    </div>
     <div id="stickySentinel" aria-hidden="true"></div>
     <div class="progress-container">
       <div class="progress-heading">
