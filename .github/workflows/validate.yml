@@ -1,0 +1,23 @@
+name: Validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Validate district data
+        run: node scripts/validate-districts.js
+      - name: Syntax-check JavaScript
+        run: |
+          node --check districts.js
+          node --check storage.js
+          node --check render.js
+          node --check app.js
