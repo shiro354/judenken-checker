@@ -85,7 +85,8 @@ judenken-checker/
 ├── render.js
 ├── storage.js
 ├── index.html
-└── favicon.svg
+├── favicon.svg
+└── og-image.png
 
 ## Notes
 
