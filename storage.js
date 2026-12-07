@@ -1,16 +1,5 @@
 function getSavedData() {
-  try {
-    const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY));
-    if (!Array.isArray(parsed)) return [];
-    // Ignore anything that is not the id of an existing district, so a
-    // damaged or outdated saved value can never break the page or
-    // inflate the progress count.
-    const validIds = new Set(districts.map((district) => district.id));
-    return parsed.filter((id) => typeof id === 'string' && validIds.has(id));
-  } catch (error) {
-    console.warn('Saved progress could not be read; starting empty:', error);
-    return [];
-  }
+  return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
 }
 
 function saveSavedData(savedData) {
@@ -35,7 +24,6 @@ function toggleSavedDistrict(id, checked) {
 //
 // Index mapping: the legacy list had 129 districts. In the current
 // 130-district list, Kitakata Odatsu was inserted at index 128, shifting
-// (later districts are appended at the end, so these indexes stay valid)
 // only the last district (Matsue Mihonoseki, legacy index 128) to 129.
 // If a legacy value of 129 is present, the data was saved by the short-lived
 // 130-district index-based version, so indexes are used as-is.
@@ -85,3 +73,39 @@ function migrateLegacyProgress() {
 }
 
 migrateLegacyProgress();
+
+// --- Share links -------------------------------------------------------
+// The visited district indexes are packed into a bitset and encoded as
+// base64url, so a whole record fits in a short ?s= URL parameter.
+// Districts are only ever appended, so indexes in old links stay valid.
+function encodeShareData(ids) {
+  const indexById = new Map(districts.map((district, index) => [district.id, index]));
+  const bytes = new Uint8Array(Math.ceil(districts.length / 8));
+  ids.forEach((id) => {
+    const index = indexById.get(id);
+    if (index !== undefined) bytes[index >> 3] |= (1 << (index & 7));
+  });
+  let binary = '';
+  bytes.forEach((byte) => { binary += String.fromCharCode(byte); });
+  return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+function decodeShareData(param) {
+  try {
+    const base64 = param.replace(/-/g, '+').replace(/_/g, '/');
+    const binary = atob(base64);
+    if (binary.length === 0 || binary.length > Math.ceil(districts.length / 8)) return null;
+    const ids = [];
+    for (let index = 0; index < districts.length; index += 1) {
+      const byte = binary.charCodeAt(index >> 3) || 0;
+      if (byte & (1 << (index & 7))) ids.push(districts[index].id);
+    }
+    return ids;
+  } catch (error) {
+    return null;
+  }
+}
+
+function getShareUrl() {
+  return SITE_URL + '?s=' + encodeShareData(getSavedData());
+}

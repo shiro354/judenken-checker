@@ -4,9 +4,21 @@ const SITE_URL = 'https://shiro354.github.io/judenken-checker/';
 // animation once after the list re-renders.
 let pendingStampId = null;
 
+// When a share link (?s=...) is opened, this holds the shared record
+// and the page renders it read-only instead of the visitor's own data.
+let sharedData = null;
+
+function setSharedData(ids) {
+  sharedData = ids;
+}
+
+function isSharedView() {
+  return sharedData !== null;
+}
+
 function renderList(showVisited) {
   const container = document.getElementById('listContainer');
-  const savedData = getSavedData();
+  const savedData = isSharedView() ? sharedData : getSavedData();
   const savedSet = new Set(savedData);
   container.innerHTML = '';
 
@@ -57,7 +69,7 @@ function renderList(showVisited) {
       }
       item.innerHTML = `
         <div class="check-area">
-          <input type="checkbox" onchange="toggleCheck(this, '${id}')" ${savedSet.has(id) ? 'checked' : ''}>
+          <input type="checkbox" onchange="toggleCheck(this, '${id}')" ${savedSet.has(id) ? 'checked' : ''} ${isSharedView() ? 'disabled' : ''}>
         </div>
         <div class="district-info">
           <span class="pref-name">${pref}</span>
@@ -86,13 +98,20 @@ function renderList(showVisited) {
 }
 
 function updateUI(showVisited) {
-  const checkedCount = getSavedData().length;
+  const checkedCount = isSharedView() ? sharedData.length : getSavedData().length;
   const total = districts.length;
   const percentage = Math.round((checkedCount / total) * 100);
   document.getElementById('progressBar').style.width = percentage + '%';
   document.getElementById('statusText').innerText = `${checkedCount} / ${total} 地区 (${percentage}%)`;
-  const tweetText = `重伝建制覇の旅！現在、${checkedCount}/${total}地区 (${percentage}%)を達成しました！ ぜひチェックしてね！ #重伝建 #町並み #旅行 ${SITE_URL}`;
+  const shareLink = isSharedView() ? SITE_URL : getShareUrl();
+  const tweetText = `重伝建制覇の旅！現在、${checkedCount}/${total}地区 (${percentage}%)を達成しました！ ぜひチェックしてね！ #重伝建 #町並み #旅行 ${shareLink}`;
   const url = 'https://x.com/intent/tweet?text=' + encodeURIComponent(tweetText);
-  document.getElementById('tweetBtn').href = url;
+  const tweetBtn = document.getElementById('tweetBtn');
+  tweetBtn.href = url;
+  tweetBtn.style.display = isSharedView() ? 'none' : '';
+  const copyLinkBtn = document.getElementById('copyLinkBtn');
+  if (copyLinkBtn) copyLinkBtn.style.display = isSharedView() ? 'none' : '';
+  const caption = document.querySelector('.progress-caption');
+  if (caption) caption.style.display = isSharedView() ? 'none' : '';
   document.getElementById('toggleVisitedBtn').innerText = showVisited ? '未訪問だけ表示' : '訪問済みを表示';
 }
