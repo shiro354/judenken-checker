@@ -177,6 +177,19 @@
 
   .mini-bar { display: none; }
 
+  .search-box { margin-bottom: 18px; }
+  .search-box input {
+    width: 100%;
+    padding: 12px 18px;
+    border-radius: 999px;
+    border: 1px solid rgba(124, 61, 27, 0.18);
+    background: rgba(255, 255, 255, 0.75);
+    font: inherit;
+    font-size: 15px;
+    color: var(--text);
+  }
+  .search-result { margin: 8px 6px 0; font-size: 13px; color: var(--muted); min-height: 1.2em; }
+
   .progress-container {
     position: sticky;
     top: 12px;
@@ -655,6 +668,10 @@
       </div>
     </div>
 
+    <div class="search-box">
+      <input type="search" id="searchInput" placeholder="地区名・都道府県・種別・地域で検索" aria-label="地区を検索">
+      <p class="search-result" id="searchResult" aria-live="polite"></p>
+    </div>
     <main id="listContainer" class="list-grid"></main>
 
     <footer class="page-footer" id="pageFooter">

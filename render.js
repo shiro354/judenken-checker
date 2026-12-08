@@ -16,6 +16,22 @@ function isSharedView() {
   return sharedData !== null;
 }
 
+// Current search text; empty means no filtering. Matches name, pref,
+// type and region by substring. Records (date/memo) are not searched.
+let searchQuery = '';
+
+function setSearchQuery(query) {
+  searchQuery = query;
+}
+
+function matchesSearch(district) {
+  if (!searchQuery) return true;
+  return district.name.includes(searchQuery)
+    || district.pref.includes(searchQuery)
+    || district.type.includes(searchQuery)
+    || district.region.includes(searchQuery);
+}
+
 function renderList(showVisited) {
   const container = document.getElementById('listContainer');
   const savedData = isSharedView() ? sharedData : getSavedData();
@@ -30,10 +46,12 @@ function renderList(showVisited) {
   }, {});
 
   let visibleRegionCount = 0;
+  let totalVisible = 0;
 
   Object.entries(grouped).forEach(([region, items]) => {
-    const visibleItems = items.filter(({ id }) => showVisited || !savedSet.has(id));
+    const visibleItems = items.filter((district) => matchesSearch(district) && (showVisited || !savedSet.has(district.id)));
     if (visibleItems.length === 0) return;
+    totalVisible += visibleItems.length;
 
     const regionCard = document.createElement('section');
     regionCard.className = 'region-card';
@@ -43,7 +61,7 @@ function renderList(showVisited) {
     regionTitle.className = 'region-title';
     regionTitle.innerHTML = `
       <span>${region}</span>
-      <span class="region-count">${showVisited ? `${items.length}地区` : `あと${visibleItems.length}地区`}</span>
+      <span class="region-count">${searchQuery ? `${visibleItems.length}地区` : showVisited ? `${items.length}地区` : `あと${visibleItems.length}地区`}</span>
     `;
     regionCard.appendChild(regionTitle);
 
@@ -114,10 +132,22 @@ function renderList(showVisited) {
   if (visibleRegionCount === 0) {
     const empty = document.createElement('section');
     empty.className = 'empty-state';
-    empty.innerHTML = showVisited
-      ? '<strong>まだ訪問済みの地区がありません</strong>地区をチェックすると、ここに表示されます。'
-      : '<strong>行きたい候補をすべて巡りました</strong>すごいです！必要なら「訪問済みを表示」で記録を見返せます。';
+    if (searchQuery) {
+      const strong = document.createElement('strong');
+      strong.textContent = `「${searchQuery}」に一致する地区が見つかりませんでした`;
+      empty.appendChild(strong);
+      empty.append('いまの表示条件（訪問済み／未訪問）に合う地区がありません。');
+    } else {
+      empty.innerHTML = showVisited
+        ? '<strong>まだ訪問済みの地区がありません</strong>地区をチェックすると、ここに表示されます。'
+        : '<strong>行きたい候補をすべて巡りました</strong>すごいです！必要なら「訪問済みを表示」で記録を見返せます。';
+    }
     container.appendChild(empty);
+  }
+
+  const searchResult = document.getElementById('searchResult');
+  if (searchResult) {
+    searchResult.textContent = searchQuery ? `${totalVisible} 件` : '';
   }
 
   updateUI(showVisited);

@@ -52,6 +52,14 @@ document.getElementById('toggleVisitedBtn').addEventListener('click', () => {
   renderList(showVisited);
 });
 
+const searchInput = document.getElementById('searchInput');
+if (searchInput) {
+  searchInput.addEventListener('input', () => {
+    setSearchQuery(searchInput.value.trim());
+    renderList(showVisited);
+  });
+}
+
 renderList(showVisited);
 
 // On narrow screens the progress panel itself does not stick (that
