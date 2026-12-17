@@ -37,7 +37,7 @@ The district data is based on the official list of Important Preservation Distri
 * Source: Agency for Cultural Affairs, “Important Preservation Districts for Groups of Traditional Buildings”
 * Coverage: Judenken districts across Japan
 * Number of districts: 131
-* Data as of December 2026. Maizuru Yoshihara (Kyoto) is included following the Agency for Cultural Affairs council recommendation of October 16, 2026; its formal designation takes effect upon official gazette notice.
+* Data as of December 2026. Maizuru Yoshihara (Kyoto) was formally designated on December 14, 2026 (Official Gazette No. 1848; MEXT Notice No. 138), following the council recommendation of October 16, 2026.
 
 Please note that the data may not always reflect the latest official information. New designations, name changes, or other updates may occur, so please refer to the official source when accuracy is required.
 
