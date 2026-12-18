@@ -1,49 +1,53 @@
-# judenken-checker
+# judenken-checker（重伝建チェッカー）
 
-A simple checklist web app for tracking visits to Japan’s Important Preservation Districts for Groups of Traditional Buildings, commonly known as Judenken.
+[English](README.en.md)
 
-This app displays Judenken districts by region and lets you check off the places you have visited. Your progress, including the number of visited districts and completion rate, is shown at the top of the page.
+重要伝統的建造物群保存地区（重伝建）の訪問記録をつけるための、シンプルなチェックリストWebアプリです。
 
-The checked status is saved in your browser’s local storage, so your progress will remain available when you reopen the page on the same device and browser.
+全国131地区を地域ごとに表示し、行った地区に「済」の印を押していけます。進捗（訪問済み地区数と達成率）はページ上部に表示されます。
 
-## Live Demo
+アカウント登録は不要です。記録はブラウザの中（localStorage）にだけ保存されます。
+
+## 公開ページ
 
 [https://shiro354.github.io/judenken-checker/](https://shiro354.github.io/judenken-checker/)
 
-## Features
+## 機能
 
-* List of Judenken districts across Japan
-* Region-based grouping
-* Visit checklist
-* Progress counter
-* Completion percentage
-* Progress bar
-* Automatic progress saving using local storage
-* Share progress on X, formerly Twitter
+* 全国の重伝建131地区を地域ごとに一覧表示
+* チェックすると朱色の「済」スタンプが押される
+* 進捗カウンター・達成率・進捗バー（地域ごとの進捗バーも表示）
+* 訪問日と一言メモを地区ごとに記録
+* 地区名・都道府県・種別・地域で検索
+* 記録リンクの共有：自分の記録をURLで共有でき、開いた人は読み取り専用で閲覧できる
+* Xへの進捗投稿（共有リンク付き）
+* 記録の書き出し／読み込み（JSONファイル。機種変更やブラウザ変更時の引っ越し用）
+* アカウント登録不要。記録は自動でブラウザに保存
 
-## How to Use
+## 使い方
 
-1. Open the live demo page.
-2. Check the districts you have visited.
-3. View your current progress at the top of the page.
-4. Use the share button to post your progress on X if you like.
+1. 公開ページを開く
+2. 行った地区をチェックする（「済」の印が付きます）
+3. 「訪問済みを表示」に切り替えると、訪問日とメモを記録できます
+4. 進捗はページ上部で確認できます
+5. よければ「記録リンクをコピー」やX投稿で、自分の記録を共有できます
 
-Your progress is saved automatically in your browser.
+記録はブラウザに自動保存されます。書き出し／読み込みはページ最下部のリンクから行えます。
 
-## Data Source
+## データ出典
 
-The district data is based on the official list of Important Preservation Districts for Groups of Traditional Buildings published by the Agency for Cultural Affairs, Government of Japan.
+地区データは、文化庁が公表している重要伝統的建造物群保存地区の一覧に基づいています。
 
-* Source: Agency for Cultural Affairs, “Important Preservation Districts for Groups of Traditional Buildings”
-* Coverage: Judenken districts across Japan
-* Number of districts: 131
-* Data as of December 2026. Maizuru Yoshihara (Kyoto) was formally designated on December 14, 2026 (Official Gazette No. 1848; MEXT Notice No. 138), following the council recommendation of October 16, 2026.
+* 出典：文化庁「重要伝統的建造物群保存地区」
+* 対象：全国の重伝建
+* 地区数：131地区
+* 2026年12月時点のデータ。舞鶴市吉原（京都府）は2026年10月16日の文化審議会答申を経て、2026年12月14日に正式選定（官報第1848号・文部科学省告示第138号）
 
-Please note that the data may not always reflect the latest official information. New designations, name changes, or other updates may occur, so please refer to the official source when accuracy is required.
+データは最新の公式情報と一致しない場合があります。新たな選定や名称変更などがあり得るため、正確さが必要な場合は公式情報をご確認ください。
 
-## Tech Stack
+## 技術構成
 
-This app is built as a static web page using only HTML, CSS, and JavaScript.
+フレームワークやビルドツールを使わない、静的なWebページです。
 
 * HTML
 * CSS
@@ -51,33 +55,45 @@ This app is built as a static web page using only HTML, CSS, and JavaScript.
 * localStorage
 * GitHub Pages
 
-No framework or build tool is required.
+## ローカルで動かす
 
-## Running Locally
+リポジトリをクローンします：
 
-Clone this repository:
-
+```
 git clone https://github.com/shiro354/judenken-checker.git
 cd judenken-checker
+```
 
-Open index.html in your browser.
+index.html をブラウザで開いてください。
 
-On macOS, you can run:
+macOSの場合：
 
+```
 open index.html
+```
 
-On Windows, you can open the file by double-clicking index.html in File Explorer.
+Windowsの場合は、エクスプローラーで index.html をダブルクリックしてください。
 
-## Data Validation
+## データ検証
 
-Run the built-in check for the district data:
+地区データの検証スクリプトがあります：
 
+```
 node scripts/validate-districts.js
+```
 
-## File Structure
+mainブランチへのpush時には、GitHub Actionsでこの検証とJavaScriptの構文チェックが自動実行されます。
 
+## ファイル構成
+
+```
 judenken-checker/
 ├── README.md
+├── README.en.md
+├── LICENSE
+├── .github/
+│   └── workflows/
+│       └── validate.yml
 ├── scripts/
 │   └── validate-districts.js
 ├── app.js
@@ -87,35 +103,35 @@ judenken-checker/
 ├── index.html
 ├── favicon.svg
 └── og-image.png
+```
 
-## Notes
+## 注意
 
-Progress is saved in the browser’s localStorage.
+進捗はブラウザのlocalStorageに保存されます。
 
-Progress saved by the older index-based version is migrated automatically on first load: the legacy indexes are converted to district ids and merged into the current data. The legacy data is left in localStorage as a backup, and the migration runs only once.
+旧バージョン（番号で保存していた形式）の進捗は、初回表示時に自動で地区ID形式へ変換・マージされます。旧データはバックアップとしてlocalStorageに残り、変換は一度だけ実行されます。
 
-Because of this, your progress may not be carried over in the following cases:
+次の場合は進捗が引き継がれません：
 
-* You use a different device
-* You use a different browser
-* You clear your browser data
-* You use private browsing or incognito mode
+* 別の端末を使う
+* 別のブラウザを使う（アプリ内ブラウザとSafariなども別扱いです）
+* ブラウザのデータを削除する
+* プライベートブラウズ／シークレットモードを使う
 
-## Possible Future Improvements
+機種変更やブラウザ変更の際は、ページ最下部の「記録の書き出し」で保存し、新しい環境で「記録の読み込み」を行ってください。
 
-* Completion rate by region or prefecture
-* Search by district name
-* Map links for each district
-* Export and import progress data
-* Easier data maintenance and verification against the official list
+## 今後の改善候補
 
-## License
+* 都道府県ごとの達成率
+* 公式一覧との照合・データ更新のしやすさ
 
-No license has been specified yet.
+## ライセンス
 
-## Privacy
+MIT License（[LICENSE](LICENSE) を参照）
 
-This site uses privacy-friendly analytics with GoatCounter to understand overall usage trends.
+## プライバシー
 
-Your checklist data is stored only in your browser using localStorage.  
-It is not collected, transmitted, or shared with the site owner.
+全体の利用傾向を把握するため、プライバシーに配慮したアクセス解析（GoatCounter）を使用しています。
+
+チェックリストの記録は、あなたのブラウザのlocalStorageにのみ保存されます。
+サイト運営者に収集・送信・共有されることはありません。
