@@ -23,6 +23,7 @@ No account is needed. Your record is saved only in your browser (localStorage).
 * Post your progress on X, with your record link attached
 * Export and import your record as a JSON file (for moving to a new device or browser)
 * No account required; your record is saved automatically in your browser
+* Dark mode (follows your device setting automatically)
 
 ## How to Use
 

@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5efe4">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#17110d">
 <title>重伝建めぐり完全制覇チェッカー</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <meta name="description" content="全国131地区の重要伝統的建造物群保存地区（重伝建）を地域ごとに整理したチェックリスト。訪れた地区に印を押して、完全制覇を目指せます。">
@@ -16,6 +18,7 @@
           async src="//gc.zgo.at/count.js"></script>
 <style>
   :root {
+    color-scheme: light dark;
     --bg: #f5efe4;
     --bg-accent: #efe2cf;
     --panel: rgba(255, 252, 246, 0.88);
@@ -616,6 +619,144 @@
 
   .district-list { padding: 10px; }
     .district-item { padding: 13px; border-radius: 16px; }
+  }
+
+  /* Dark mode: follows the device setting. The paper-and-ink palette
+     inverts to ink-brown night tones; the vermillion seal stays. */
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #17110d;
+      --bg-accent: #241a12;
+      --panel: rgba(36, 26, 18, 0.88);
+      --panel-strong: #211912;
+      --line: rgba(236, 226, 212, 0.14);
+      --text: #ece2d4;
+      --muted: #b8a78f;
+      --accent: #e08a4c;
+      --accent-deep: #eda76a;
+      --accent-soft: #3d2b1a;
+      --seal: #e4572e;
+      --shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    body {
+      background:
+        radial-gradient(circle at top, rgba(224, 138, 76, 0.07), transparent 38%),
+        linear-gradient(180deg, #1d150f 0%, var(--bg) 100%);
+    }
+
+    body::before {
+      background-image:
+        linear-gradient(rgba(236, 226, 212, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(236, 226, 212, 0.035) 1px, transparent 1px);
+    }
+
+    .hero {
+      border-color: rgba(236, 226, 212, 0.08);
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.04), rgba(61, 43, 26, 0.55)),
+        var(--panel);
+    }
+
+    .hero::after {
+      background: radial-gradient(circle, rgba(224, 138, 76, 0.14), transparent 68%);
+    }
+
+    .hero-seal { background: rgba(255, 255, 255, 0.03); }
+
+    .eyebrow {
+      background: rgba(61, 43, 26, 0.6);
+      border-color: rgba(224, 138, 76, 0.25);
+    }
+
+    .meta-pill {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(236, 226, 212, 0.1);
+    }
+
+    .share-banner {
+      border-color: rgba(236, 226, 212, 0.14);
+      background: rgba(33, 25, 18, 0.95);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+    }
+
+    .search-box input {
+      border-color: rgba(236, 226, 212, 0.2);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .progress-container {
+      border-color: rgba(236, 226, 212, 0.12);
+      background: rgba(33, 25, 18, 0.92);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+    }
+
+    .progress-bar-bg,
+    .region-progress,
+    .mini-track { background: rgba(236, 226, 212, 0.14); }
+
+    .tweet-btn {
+      background: #ece2d4;
+      color: #17110d;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.4);
+    }
+
+    .ghost-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(236, 226, 212, 0.16);
+    }
+
+    .ghost-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(224, 138, 76, 0.4);
+    }
+
+    .region-title {
+      background: linear-gradient(180deg, rgba(61, 43, 26, 0.65), rgba(255, 255, 255, 0.03));
+      border-bottom-color: rgba(236, 226, 212, 0.08);
+    }
+
+    .district-item {
+      background: linear-gradient(180deg, #2a2016, #251b12);
+      border-color: rgba(236, 226, 212, 0.09);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    .district-item:hover {
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.45);
+      border-color: rgba(224, 138, 76, 0.35);
+    }
+
+    .district-item:active { background-color: #322619; }
+
+    .stamp { background: rgba(23, 17, 13, 0.45); }
+
+    .pref-name { background: rgba(61, 43, 26, 0.7); }
+
+    .type-badge { border-color: rgba(224, 138, 76, 0.25); }
+
+    .district-item.checked {
+      background: linear-gradient(180deg, #241a11, #20170f);
+      border-color: rgba(224, 138, 76, 0.22);
+    }
+
+    .district-item.checked .district-name { color: #d8c9b4; }
+
+    .record-editor input {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(236, 226, 212, 0.25);
+    }
+
+    .empty-state {
+      background: rgba(36, 26, 18, 0.88);
+      border-color: rgba(236, 226, 212, 0.2);
+    }
+
+    .mini-bar {
+      background: rgba(29, 21, 15, 0.97);
+      border-bottom-color: rgba(236, 226, 212, 0.14);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+    }
   }
 </style>
 </head>
